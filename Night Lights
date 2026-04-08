@@ -1,0 +1,8 @@
+l r1 d1 Activate          #load r1 with d1(sensor) Activate and see if its daytime
+  bgtz r1 3               #daytime go to 3
+  beqz r1 0               #nightime repeat
+sb -1860064656 On r1      #turn lights on
+  l r1 d1 Activate        #load r1 with d1(sensor) Activate and see if its daytime
+    bgtz r1 4             #no, then repeat
+    sb -1860064656 On 0   #turn batch of lights on
+    beqz r1 0             #yes, start again
