@@ -1,0 +1,13 @@
+# behavior: green, standby; yellow, blare alarm; red, lockdown station, turn on beacon
+
+alias wStation d0       #name device
+define y 1              #yellow condition storm incoming
+define r 2              # red condition storm happening
+l r0 d0 Mode            #read the weather device
+beq r0 y 12             #branch to yellow
+beq r0 r 14             #branch to red
+j 6                     #branch green, just restart
+#yellow - Blare alarm
+
+#red - lockdown, turn tracking beacon on
+j 0
