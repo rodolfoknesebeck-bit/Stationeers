@@ -1,0 +1,51 @@
+alias dish d0
+alias signalOld r0
+alias horiVar r1
+alias signalNew r2
+alias dishMov r3
+alias signalID r4
+define goodSig 45
+define STEP 1
+s dish Vertical 30
+
+loop0:
+l signalID dish SignalID
+s d5 Setting signalID
+s dish BestContactFilter signalID
+
+loop1:
+# Save current signal
+l signalOld dish SignalStrength
+s d3 Setting signalOld
+
+# Add to Horizontal
+l horiVar dish Horizontal
+s d4 Setting horiVar
+add horiVar horiVar STEP
+s dish Horizontal horiVar
+yield
+
+# Compare signal
+l signalNew dish SignalStrength
+s d3 Setting signalNew
+blt signalNew goodSig loop1
+
+loop2:
+# Save current signal
+l signalOld dish SignalStrength
+s d3 Setting signalOld
+
+# Subtract from Horizontal
+l horiVar dish Horizontal
+s d4 Setting horiVar
+sub horiVar horiVar STEP
+s dish Horizontal horiVar
+yield
+
+# Compare signal
+l signalNew dish SignalStrength
+s d3 Setting signalNew
+blt signalNew goodSig loop2
+
+# Restart addition
+j loop0
