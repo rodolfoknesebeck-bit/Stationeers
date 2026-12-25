@@ -1,0 +1,15 @@
+define batchSol -539224550
+alias ledDis d1
+alias daySens d2
+
+#Horizontal moon correction
+sb batchSol Horizontal 270
+#Vertical i/o daylight sensor
+l r0 daySens Vertical
+sb batchSol Vertical r0
+
+#led display power generated
+lb r1 batchSol Charge 1
+s ledDis Mode 2
+s ledDis Setting r1
+j 0
