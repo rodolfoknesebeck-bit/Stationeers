@@ -1,0 +1,12 @@
+#has for 5 dual solar panel, set to 270 and track sol
+sb 939649277 Horizontal 270
+l r0 d0 Vertical
+sb 939649277 Vertical r0
+j 0
+# is any centrifue in error? lets open and recheck
+  lb r1 690945935 Error 1
+bgez r1 8
+  sb 690945935 Open 0 
+j 0
+  sb 690945935 Open 1
+j 0 
